@@ -434,7 +434,9 @@ static inline bool scte104m_validate(const uint8_t *p, const int buf_size)
         return false;
 
     uint8_t i_op = scte104m_get_num_ops(p);
-    if (scte104m_get_op(p, i_op - 1) == NULL)
+    /* scte104m_get_op(p, n) checks that ops 0..n-1 fit whole in the
+     * message: check all of them, the last one included */
+    if (scte104m_get_op(p, i_op) == NULL)
         return false;
 
     return true;
